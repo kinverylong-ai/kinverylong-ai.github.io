@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>kinverylong-ai — Open-Source Utilities by Gurdharam Enterprise</title>
+  <meta name="description" content="Open-source Node.js, Web Audio, MCP, and Frappe utilities maintained by Gurdharam Jeet Singh at Gurdharam Enterprise (Bathinda & Sri Muktsar Sahib, Punjab).">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kinverylong-ai.github.io/">
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --ink: #161614;
+      --muted: #5a5953;
+      --line: #dfddd4;
+      --accent: #0f5f4c;
+      --accent-soft: #e6f2ee;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111210;
+        --surface: #181a17;
+        --ink: #ecebe4;
+        --muted: #a3a198;
+        --line: #2a2d28;
+        --accent: #4ec2a3;
+        --accent-soft: #132822;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 48px 20px 64px;
+    }
+    header {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+    }
+    .eyebrow {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 8px;
+    }
+    h1 {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      line-height: 1.15;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      color: var(--muted);
+      max-width: 68ch;
+      margin: 0 0 16px;
+    }
+    nav.links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 14px;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    h2 {
+      font-size: 1.15rem;
+      margin: 32px 0 14px;
+      letter-spacing: -0.01em;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .card h3 {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1rem;
+      margin: 0;
+    }
+    .tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      flex-grow: 1;
+    }
+    .card-links {
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 6px;
+      border-top: 1px solid var(--line);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    th {
+      font-weight: 600;
+      background: var(--bg);
+    }
+    footer {
+      margin-top: 44px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://www.gurdharam.com/#person",
+        "name": "Gurdharam Jeet Singh",
+        "url": "https://www.gurdharam.com/",
+        "sameAs": [
+          "https://github.com/kinverylong-ai",
+          "https://kinverylong-ai.github.io/",
+          "https://www.kaggle.com/gurination",
+          "https://in.linkedin.com/in/gurdharam-jeet-singh-691a17275"
+        ]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://www.gurdharam.com/#organization",
+        "name": "Gurdharam Enterprise",
+        "url": "https://www.gurdharam.com/",
+        "founder": { "@id": "https://www.gurdharam.com/#person" }
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "waba-raw-hmac",
+        "codeRepository": "https://github.com/kinverylong-ai/waba-raw-hmac",
+        "programmingLanguage": "JavaScript",
+        "license": "https://opensource.org/licenses/MIT",
+        "author": { "@id": "https://www.gurdharam.com/#person" }
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "pcm-recorder-worklet",
+        "codeRepository": "https://github.com/kinverylong-ai/pcm-recorder-worklet",
+        "programmingLanguage": "JavaScript",
+        "license": "https://opensource.org/licenses/MIT",
+        "author": { "@id": "https://www.gurdharam.com/#person" }
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "indian-statute-mcp",
+        "codeRepository": "https://github.com/kinverylong-ai/indian-statute-mcp",
+        "programmingLanguage": "JavaScript",
+        "license": "https://opensource.org/licenses/MIT",
+        "author": { "@id": "https://www.gurdharam.com/#person" }
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "school_erp",
+        "codeRepository": "https://github.com/kinverylong-ai/school_erp",
+        "programmingLanguage": "Python",
+        "license": "https://opensource.org/licenses/MIT",
+        "author": { "@id": "https://www.gurdharam.com/#person" }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">kinverylong-ai · Open-Source Engineering Index</p>
+      <h1>Small, tested utilities extracted from production builds</h1>
+      <p class="lead">
+        Zero-dependency Node.js, browser Web Audio, Model Context Protocol, and Frappe 15 components maintained by Gurdharam Jeet Singh at
+        <a href="https://www.gurdharam.com/">Gurdharam Enterprise</a> (UDYAM-PB-03-0079744, Bathinda and Sri Muktsar Sahib, Punjab).
+      </p>
+      <nav class="links" aria-label="Primary links">
+        <a href="https://github.com/kinverylong-ai">GitHub Profile</a>
+        <a href="https://www.gurdharam.com/products/orionix">2D/3D React &amp; WebGL Engineering</a>
+        <a href="https://www.gurdharam.com/products/fizens">Direct Meta WhatsApp Cloud API Bots</a>
+        <a href="https://www.gurdharam.com/products/kokoro">Custom Voice &amp; Field Apps</a>
+        <a href="https://www.gurdharam.com/products/candreva">Multi-School Frappe 15 ERP</a>
+      </nav>
+    </header>
+
+    <main>
+      <section aria-labelledby="packages-heading">
+        <h2 id="packages-heading">Open-Source Repositories (MIT)</h2>
+        <div class="grid">
+          <article class="card">
+            <div class="card-head">
+              <h3>waba-raw-hmac</h3>
+              <span class="tag">12/12 node:test</span>
+            </div>
+            <p>Zero-dependency ESM/CJS Meta WhatsApp Cloud API X-Hub-Signature-256 constant-time raw-body verifier with Express and Fastify helpers and fail-closed secret validation.</p>
+            <div class="card-links">
+              <a href="https://github.com/kinverylong-ai/waba-raw-hmac">Repository</a>
+              <a href="https://www.gurdharam.com/blog/cp-system-b2b-whatsapp-sales-bot">CP System WABA Notes</a>
+              <a href="https://www.gurdharam.com/products/fizens">WhatsApp Cloud API Bots</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h3>pcm-recorder-worklet</h3>
+              <span class="tag">8/8 node:test</span>
+            </div>
+            <p>Self-contained browser AudioWorkletProcessor converting 48 kHz/44.1 kHz Float32 microphone input into 16 kHz Int16 PCM frames with zero-copy transfer and an RMS barge-in gate.</p>
+            <div class="card-links">
+              <a href="https://github.com/kinverylong-ai/pcm-recorder-worklet">Repository</a>
+              <a href="https://www.gurdharam.com/blog/webrtc-audioworklet-silero-vad">AudioWorklet &amp; Silero VAD</a>
+              <a href="https://www.gurdharam.com/products/kokoro">Voice &amp; Field Engineering</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h3>indian-statute-mcp</h3>
+              <span class="tag">STDIO MCP · glama.json</span>
+            </div>
+            <p>Zero-dependency Node.js STDIO JSON-RPC 2.0 MCP server exposing lookup tools over 32 original reference summaries for India's DPDP Act 2023, IT Act 2000, and MSMED Act 2006 (not legal advice).</p>
+            <div class="card-links">
+              <a href="https://github.com/kinverylong-ai/indian-statute-mcp">Repository</a>
+              <a href="https://github.com/kinverylong-ai/indian-statute-mcp/blob/main/glama.json">glama.json</a>
+              <a href="https://www.gurdharam.com/blog/dpdp-air-gapped-legal-llm">DPDP Air-Gapped LLM</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h3>school_erp</h3>
+              <span class="tag">Frappe 15 / ERPNext 15</span>
+            </div>
+            <p>Multi-school CBSE and PSEB campus isolation on Frappe 15 with 15 custom DocTypes, 17 permission_query_conditions hooks, PEN/APAAR/UDISE+ fields, and multi-company fee accounting.</p>
+            <div class="card-links">
+              <a href="https://github.com/kinverylong-ai/school_erp">Repository</a>
+              <a href="https://www.gurdharam.com/blog/cbse-pseb-multi-school-frappe-erp">453/453 Playwright UAT</a>
+              <a href="https://www.gurdharam.com/products/candreva">School ERP Details</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="articles-heading">
+        <h2 id="articles-heading">Technical Case Studies</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Area</th>
+              <th>Write-Up</th>
+              <th>Focus</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>WebGL &amp; Edge CDNs</td>
+              <td><a href="https://www.gurdharam.com/blog/threejs-mobile-dpr-optimization">Three.js Mobile DPR &amp; IntersectionObserver</a></td>
+              <td>DPR clamping, viewport pausing, WebGL context recovery</td>
+            </tr>
+            <tr>
+              <td>WhatsApp Webhooks</td>
+              <td><a href="https://www.gurdharam.com/blog/whatsapp-cloud-api-hmac-webhook">WhatsApp Cloud API HMAC Webhook Hardening</a></td>
+              <td>Raw-body HMAC, Redis EX 60 NX idempotency, 131047 recovery</td>
+            </tr>
+            <tr>
+              <td>Browser Voice</td>
+              <td><a href="https://www.gurdharam.com/blog/sarvam-indic-voice-ai-telephony">Sub-300ms Indic Voice AI Telephony</a></td>
+              <td>8 kHz PSTN, DeepFilterNet WASM, Silero VAD, SIP REFER</td>
+            </tr>
+            <tr>
+              <td>Offline Mobile</td>
+              <td><a href="https://www.gurdharam.com/blog/doodhisaab-offline-dairy-ledger">DoodHisaab Offline SQLite WAL Ledger</a></td>
+              <td>Flutter + Riverpod offline sync with deterministic CSV export</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer>
+      Gurdharam Enterprise · Bathinda (151001) &amp; Sri Muktsar Sahib, Punjab, India ·
+      <a href="https://www.gurdharam.com/">www.gurdharam.com</a> ·
+      <a href="https://www.kaggle.com/gurination">Kaggle</a> ·
+      <a href="https://in.linkedin.com/in/gurdharam-jeet-singh-691a17275">LinkedIn</a>
+    </footer>
+  </div>
+</body>
+</html>
