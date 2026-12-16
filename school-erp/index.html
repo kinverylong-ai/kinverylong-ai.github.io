@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>school_erp — Multi-School CBSE &amp; PSEB Isolation for Frappe 15</title>
+  <meta name="description" content="Open-source Frappe 15 / ERPNext 15 app isolating multi-campus CBSE and PSEB schools with 17 permission_query_conditions hooks, CustomFees GL isolation, and PEN/APAAR/UDISE+ fields.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kinverylong-ai.github.io/school-erp/">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "school_erp",
+        "codeRepository": "https://github.com/kinverylong-ai/school_erp",
+        "url": "https://kinverylong-ai.github.io/school-erp/",
+        "programmingLanguage": "Python",
+        "license": "https://opensource.org/licenses/MIT"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Index", "item": "https://kinverylong-ai.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "school_erp", "item": "https://kinverylong-ai.github.io/school-erp/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="eyebrow"><a href="/">kinverylong-ai</a> / school_erp</p>
+      <h1>school_erp (Frappe 15 / ERPNext 15)</h1>
+      <p class="lead">Single-site multi-campus school ERP isolation app built on Frappe 15, ERPNext 15, and Frappe Education 15 for Indian CBSE and PSEB school trusts.</p>
+      <nav class="links">
+        <a href="https://github.com/kinverylong-ai/school_erp">GitHub Repository</a>
+        <a href="https://github.com/gavindsouza/awesome-frappe/issues/168">Awesome Frappe Submission</a>
+        <a href="https://www.gurdharam.com/blog/cbse-pseb-multi-school-frappe-erp">CBSE/PSEB Case Study</a>
+        <a href="https://www.gurdharam.com/products/candreva">Multi-School ERP Specs</a>
+      </nav>
+    </header>
+
+    <main>
+      <h2>Isolation &amp; Accounting Architecture</h2>
+      <ul class="plain">
+        <li><strong>17 <code>permission_query_conditions</code> + 2 <code>has_permission</code> hooks:</strong> Enforces row-level campus boundaries across students, enrollments, attendance, assessments, fees, payment entries, guardians, and instructors.</li>
+        <li><strong>Multi-company <code>CustomFees</code> override:</strong> Maps fee heads and concession accounts cleanly per campus company rather than merging trust general ledgers.</li>
+        <li><strong>15 Custom DocTypes:</strong> Covers <code>School</code>, <code>School Settings</code>, <code>School Master</code>, <code>School Hosting</code>, <code>School Subscription</code>, <code>Subscription Plan</code>, <code>Section</code>, <code>Subject</code>, <code>Subject Teacher Allocation</code>, and provisioning/template logs, alongside PEN, APAAR, and UDISE+ compliance fields.</li>
+      </ul>
+
+      <h2>Installation</h2>
+      <pre><code>bench get-app https://github.com/kinverylong-ai/school_erp.git
+bench --site your-site.localhost install-app school_erp
+bench --site your-site.localhost migrate</code></pre>
+
+      <h2>Staging Caveat</h2>
+      <p>Sample fallback school identifiers and fee-head names in <code>permissions.py</code>, <code>fees.py</code>, and <code>assessment.py</code> reflect a 3-campus staging fixture baseline (documented in our <a href="https://www.gurdharam.com/blog/cbse-pseb-multi-school-frappe-erp">453/453 Playwright UAT breakdown</a>). Customize those defaults to match your own <code>School</code> records and Chart of Accounts before production rollout.</p>
+    </main>
+
+    <footer>
+      <a href="/">Back to Index</a> · <a href="https://www.gurdharam.com/products/candreva">Multi-School Frappe 15 ERP by Gurdharam Enterprise</a>
+    </footer>
+  </div>
+</body>
+</html>

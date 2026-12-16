@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>waba-raw-hmac — Meta WhatsApp Cloud API HMAC Verifier</title>
+  <meta name="description" content="Zero-dependency Node.js ESM/CJS verifier for Meta WhatsApp Cloud API X-Hub-Signature-256 against raw wire bytes using crypto.timingSafeEqual.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kinverylong-ai.github.io/waba-raw-hmac/">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "waba-raw-hmac",
+        "codeRepository": "https://github.com/kinverylong-ai/waba-raw-hmac",
+        "url": "https://kinverylong-ai.github.io/waba-raw-hmac/",
+        "programmingLanguage": "JavaScript",
+        "license": "https://opensource.org/licenses/MIT"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Index", "item": "https://kinverylong-ai.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "waba-raw-hmac", "item": "https://kinverylong-ai.github.io/waba-raw-hmac/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="eyebrow"><a href="/">kinverylong-ai</a> / waba-raw-hmac</p>
+      <h1>waba-raw-hmac</h1>
+      <p class="lead">Zero-dependency Node.js (ESM + CJS) Meta WhatsApp Cloud API <code>X-Hub-Signature-256</code> constant-time verifier for raw request buffers, Express, and Fastify.</p>
+      <nav class="links">
+        <a href="https://github.com/kinverylong-ai/waba-raw-hmac">GitHub Repository</a>
+        <a href="https://gist.github.com/kinverylong-ai/3c1146dc568c69fa8dfe60433bf5b000">Runnable Test Gist</a>
+        <a href="https://www.gurdharam.com/blog/whatsapp-cloud-api-hmac-webhook">HMAC Webhook Guide</a>
+        <a href="https://www.gurdharam.com/blog/cp-system-b2b-whatsapp-sales-bot">CP System Case Study</a>
+        <a href="https://www.gurdharam.com/products/fizens">Direct Meta Cloud API Bots</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="callout">
+        <strong>Fail-closed design:</strong> Both <code>verifySignature</code> and middleware factories throw a <code>TypeError</code> at startup or call time if <code>appSecret</code> is empty or missing, preventing silent bypasses when environment variables drop.
+      </div>
+
+      <h2>Express &amp; Fastify Integration</h2>
+      <pre><code>import express from 'express';
+import { rawBodyCapture, requireMetaHmac } from 'waba-raw-hmac';
+
+const app = express();
+app.use(express.json({ limit: '5mb', verify: rawBodyCapture }));
+app.post('/webhook', requireMetaHmac(process.env.META_APP_SECRET), (_req, res) => {
+  res.sendStatus(200);
+});</code></pre>
+
+      <h2>Verified Edge Cases (12/12 node:test)</h2>
+      <ul class="plain">
+        <li>ESM (<code>src/index.mjs</code>) and CommonJS (<code>src/index.js</code>) parity.</li>
+        <li>Accepts <code>Buffer</code>, <code>TypedArray</code>, <code>ArrayBuffer</code>, or UTF-8/encoded <code>string</code>.</li>
+        <li>Rejects JSON key-reordering drift, whitespace mutation, missing headers, duplicate header arrays, wrong prefixes (<code>sha1=</code>, <code>SHA256=</code>), truncated hex, and non-hex strings before <code>crypto.timingSafeEqual</code>.</li>
+        <li>Copies wire buffers inside <code>rawBodyCapture</code> so upstream buffer reuse cannot mutate <code>req.rawBody</code>.</li>
+        <li>Includes Fastify <code>registerFastifyRawBody</code> content-type parser and <code>createFastifyPreHandler</code>.</li>
+      </ul>
+
+      <h2>Honest Scope Boundaries</h2>
+      <p>Verifies HMAC integrity only. Pair webhook message IDs with short-TTL Redis deduplication (for example <code>SET key 1 EX 60 NX</code>) to handle Meta delivery retries, and implement Meta's <code>GET hub.verify_token</code> challenge on the same route.</p>
+    </main>
+
+    <footer>
+      <a href="/">Back to Index</a> · <a href="https://www.gurdharam.com/products/fizens">Direct Meta Cloud API Automation by Gurdharam Enterprise</a>
+    </footer>
+  </div>
+</body>
+</html>

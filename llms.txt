@@ -1,0 +1,22 @@
+# kinverylong-ai Open-Source Documentation Index
+
+Maintained by Gurdharam Jeet Singh at Gurdharam Enterprise (UDYAM-PB-03-0079744, Bathinda & Sri Muktsar Sahib, Punjab, India).
+Main website: https://www.gurdharam.com/
+
+## Documentation Pages
+- https://kinverylong-ai.github.io/ : Main engineering index and repository directory
+- https://kinverylong-ai.github.io/waba-raw-hmac/ : Meta WhatsApp Cloud API X-Hub-Signature-256 raw-body HMAC verifier docs
+- https://kinverylong-ai.github.io/pcm-recorder-worklet/ : Browser AudioWorkletProcessor 48kHz to 16kHz Int16 PCM downsampler and RMS barge-in gate docs
+- https://kinverylong-ai.github.io/indian-statute-mcp/ : Zero-dependency Node STDIO JSON-RPC 2.0 MCP server for Indian compliance starter tables (not legal advice)
+- https://kinverylong-ai.github.io/school-erp/ : Frappe 15 / ERPNext 15 multi-school CBSE & PSEB row-level isolation architecture
+
+## Companion Write-Ups & Products on gurdharam.com
+- https://www.gurdharam.com/products/fizens : Direct Meta WhatsApp Cloud API automation
+- https://www.gurdharam.com/products/kokoro : Custom offline AI and voice/field apps
+- https://www.gurdharam.com/products/orionix : 2D and 3D React / WebGL web engineering
+- https://www.gurdharam.com/products/candreva : Multi-school Frappe 15 ERP systems
+- https://www.gurdharam.com/blog/cp-system-b2b-whatsapp-sales-bot
+- https://www.gurdharam.com/blog/whatsapp-cloud-api-hmac-webhook
+- https://www.gurdharam.com/blog/webrtc-audioworklet-silero-vad
+- https://www.gurdharam.com/blog/dpdp-air-gapped-legal-llm
+- https://www.gurdharam.com/blog/cbse-pseb-multi-school-frappe-erp

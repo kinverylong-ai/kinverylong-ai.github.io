@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>pcm-recorder-worklet — 48kHz to 16kHz AudioWorklet &amp; RMS Barge-In Gate</title>
+  <meta name="description" content="Self-contained browser AudioWorkletProcessor converting 48kHz Float32 mic audio into phase-continuous 16kHz Int16 PCM frames with zero-copy transfer and an RMS gate.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kinverylong-ai.github.io/pcm-recorder-worklet/">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "pcm-recorder-worklet",
+        "codeRepository": "https://github.com/kinverylong-ai/pcm-recorder-worklet",
+        "url": "https://kinverylong-ai.github.io/pcm-recorder-worklet/",
+        "programmingLanguage": "JavaScript",
+        "license": "https://opensource.org/licenses/MIT"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Index", "item": "https://kinverylong-ai.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "pcm-recorder-worklet", "item": "https://kinverylong-ai.github.io/pcm-recorder-worklet/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="eyebrow"><a href="/">kinverylong-ai</a> / pcm-recorder-worklet</p>
+      <h1>pcm-recorder-worklet</h1>
+      <p class="lead">Off-main-thread browser <code>AudioWorkletProcessor</code> framing 48 kHz and 44.1 kHz Float32 mic audio into phase-continuous 16 kHz Int16 PCM frames with zero-copy transfer.</p>
+      <nav class="links">
+        <a href="https://github.com/kinverylong-ai/pcm-recorder-worklet">GitHub Repository</a>
+        <a href="https://www.kaggle.com/code/gurination/audioworklet-pcm-resampler-bench">Kaggle SNR Benchmark</a>
+        <a href="https://gist.github.com/kinverylong-ai/a06080f8cbd87888346a6692972dbae3">Resampler Test Gist</a>
+        <a href="https://www.gurdharam.com/blog/webrtc-audioworklet-silero-vad">AudioWorklet + Silero VAD</a>
+        <a href="https://www.gurdharam.com/products/kokoro">Custom Voice Engineering</a>
+      </nav>
+    </header>
+
+    <main>
+      <h2>Measured Linear vs Polyphase Benchmark</h2>
+      <p>From our reproducible Python benchmark on <a href="https://www.kaggle.com/code/gurination/audioworklet-pcm-resampler-bench">Kaggle</a> (48 kHz to 16 kHz, 0.5 amplitude sine):</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Signal Test</th>
+            <th>Linear Interpolation (Worklet)</th>
+            <th>Polyphase FIR (<code>resample_poly</code>)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>300 Hz steady-state SNR</td>
+            <td>91.88 dB</td>
+            <td>90.65 dB</td>
+          </tr>
+          <tr>
+            <td>1,000 Hz steady-state SNR</td>
+            <td>91.99 dB</td>
+            <td>90.26 dB</td>
+          </tr>
+          <tr>
+            <td>4,000 Hz steady-state SNR</td>
+            <td>110.97 dB</td>
+            <td>110.98 dB</td>
+          </tr>
+          <tr>
+            <td>10 kHz out-of-band leakage RMS</td>
+            <td>0.3535 (no LPF)</td>
+            <td>0.001432 (LPF attenuated)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Test Suite &amp; Honest Trade-Offs (8/8 node:test)</h2>
+      <ul class="plain">
+        <li>Pure-JS <code>src/dsp.js</code> verifies bit-for-bit parity between monolithic conversion and 128-sample streaming quanta at both 48 kHz and 44.1 kHz.</li>
+        <li>Executes the self-contained <code>src/pcm-recorder-worklet.js</code> file inside a stubbed Node <code>vm</code> <code>AudioWorkletGlobalScope</code> verifying zero-copy transferable <code>ArrayBuffer</code> output and <code>0xFF</code> cancel events.</li>
+        <li>Linear downsampling has no anti-aliasing filter (suitable for mic speech VAD framing, not music mastering), and loudness-based RMS gating should pair with Silero VAD ONNX in noisy rooms.</li>
+        <li>Related telephony architecture: <a href="https://www.gurdharam.com/blog/sarvam-indic-voice-ai-telephony">Sub-300ms Indic Voice AI Telephony</a>.</li>
+      </ul>
+    </main>
+
+    <footer>
+      <a href="/">Back to Index</a> · <a href="https://www.gurdharam.com/products/kokoro">Custom Voice &amp; Field Apps by Gurdharam Enterprise</a>
+    </footer>
+  </div>
+</body>
+</html>
