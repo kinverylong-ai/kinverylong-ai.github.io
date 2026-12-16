@@ -20,3 +20,5 @@ Main website: https://www.gurdharam.com/
 - https://www.gurdharam.com/blog/webrtc-audioworklet-silero-vad
 - https://www.gurdharam.com/blog/dpdp-air-gapped-legal-llm
 - https://www.gurdharam.com/blog/cbse-pseb-multi-school-frappe-erp
+- https://www.gurdharam.com/blog/web-developer-bathinda-punjab
+- https://www.gurdharam.com/blog/web-developer-sri-muktsar-sahib-punjab
