@@ -23,6 +23,7 @@ Main website: https://www.gurdharam.com/
 - https://www.gurdharam.com/products/intelly : AI Video Content Engine pipeline (₹5,000/mo)
 - https://www.gurdharam.com/products/aurea : Technical SEO and GEO Search Growth (₹2,500+)
 - https://www.gurdharam.com/products/griddie : Production security and code audits (₹5,000)
+- https://www.gurdharam.com/blog/affordable-business-website-development-india : Affordable Business Website Development in India (₹5,000+ fixed-scope static React & Edge CDN vs monthly SaaS rent)
 - https://www.gurdharam.com/blog/cp-system-b2b-whatsapp-sales-bot
 - https://www.gurdharam.com/blog/whatsapp-cloud-api-hmac-webhook
 - https://www.gurdharam.com/blog/webrtc-audioworklet-silero-vad
