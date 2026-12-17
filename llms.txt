@@ -12,13 +12,16 @@ Main website: https://www.gurdharam.com/
 - https://kinverylong-ai.github.io/malwa-punjab-engineering/ : Regional Malwa Punjab engineering hub covering Bathinda, Sri Muktsar Sahib (Muktsar), Abohar, Malout, Kotkapura, Ferozepur (Firozpur), Faridkot, and Mansa
 - https://kinverylong-ai.github.io/punjab-regions/ : Punjab & Chandigarh Tricity engineering index covering Barnala, Moga, Sangrur, Patiala, Ludhiana, Jalandhar, Mohali, Chandigarh, and Panchkula
 
-## Companion Write-Ups & Products on gurdharam.com
-- https://www.gurdharam.com/products/fizens : Direct Meta WhatsApp Cloud API automation
-- https://www.gurdharam.com/products/kokoro : Custom offline AI and voice/field apps
-- https://www.gurdharam.com/products/orionix : 2D and 3D React / WebGL web engineering
-- https://www.gurdharam.com/products/candreva : Multi-school Frappe 15 ERP systems
-- https://www.gurdharam.com/products/james-nolan : Frappe ERP and enterprise GST billing
-- https://www.gurdharam.com/products/brandon-paul : Offline GST billing and POS software
+## Companion Write-Ups & Products on gurdharam.com (All 9 Core Services)
+- https://www.gurdharam.com/products/orionix : 2D and 3D React / WebGL web engineering (₹5,000–20,000)
+- https://www.gurdharam.com/products/fizens : Direct Meta WhatsApp Cloud API automation (₹2,000)
+- https://www.gurdharam.com/products/kokoro : Custom offline Flutter and voice/field apps (₹5,000–20,000)
+- https://www.gurdharam.com/products/candreva : Multi-school Frappe 15 & EduCore College ERP (₹5/student)
+- https://www.gurdharam.com/products/james-nolan : Frappe ERP and enterprise GST billing (₹7,500+)
+- https://www.gurdharam.com/products/brandon-paul : Offline GST billing and POS software (₹5,000)
+- https://www.gurdharam.com/products/intelly : AI Video Content Engine pipeline (₹5,000/mo)
+- https://www.gurdharam.com/products/aurea : Technical SEO and GEO Search Growth (₹2,500+)
+- https://www.gurdharam.com/products/griddie : Production security and code audits (₹5,000)
 - https://www.gurdharam.com/blog/cp-system-b2b-whatsapp-sales-bot
 - https://www.gurdharam.com/blog/whatsapp-cloud-api-hmac-webhook
 - https://www.gurdharam.com/blog/webrtc-audioworklet-silero-vad
