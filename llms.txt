@@ -10,6 +10,7 @@ Main website: https://www.gurdharam.com/
 - https://kinverylong-ai.github.io/indian-statute-mcp/ : Zero-dependency Node STDIO JSON-RPC 2.0 MCP server for Indian compliance starter tables (not legal advice)
 - https://kinverylong-ai.github.io/school-erp/ : Frappe 15 / ERPNext 15 multi-school CBSE & PSEB row-level isolation architecture
 - https://kinverylong-ai.github.io/malwa-punjab-engineering/ : Regional Malwa Punjab engineering hub covering Bathinda, Sri Muktsar Sahib (Muktsar), Abohar, Malout, Kotkapura, Ferozepur (Firozpur), Faridkot, and Mansa
+- https://kinverylong-ai.github.io/punjab-regions/ : Punjab & Chandigarh Tricity engineering index covering Barnala, Moga, Sangrur, Patiala, Ludhiana, Jalandhar, Mohali, Chandigarh, and Panchkula
 
 ## Companion Write-Ups & Products on gurdharam.com
 - https://www.gurdharam.com/products/fizens : Direct Meta WhatsApp Cloud API automation
@@ -31,3 +32,13 @@ Main website: https://www.gurdharam.com/
 - https://www.gurdharam.com/blog/web-developer-firozpur-punjab
 - https://www.gurdharam.com/blog/web-developer-faridkot-punjab
 - https://www.gurdharam.com/blog/web-developer-mansa-punjab
+- https://www.gurdharam.com/blog/web-developer-barnala-punjab
+- https://www.gurdharam.com/blog/web-developer-moga-punjab
+- https://www.gurdharam.com/blog/web-developer-sangrur-punjab
+- https://www.gurdharam.com/blog/web-developer-patiala-punjab
+- https://www.gurdharam.com/blog/web-developer-ludhiana-punjab
+- https://www.gurdharam.com/blog/web-developer-jalandhar-punjab
+- https://www.gurdharam.com/blog/web-developer-mohali-punjab
+- https://www.gurdharam.com/blog/web-developer-chandigarh-punjab
+- https://www.gurdharam.com/blog/web-developer-panchkula-punjab
+- https://www.gurdharam.com/blog/web-development-punjab-bathinda-muktsar
