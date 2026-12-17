@@ -9,12 +9,15 @@ Main website: https://www.gurdharam.com/
 - https://kinverylong-ai.github.io/pcm-recorder-worklet/ : Browser AudioWorkletProcessor 48kHz to 16kHz Int16 PCM downsampler and RMS barge-in gate docs
 - https://kinverylong-ai.github.io/indian-statute-mcp/ : Zero-dependency Node STDIO JSON-RPC 2.0 MCP server for Indian compliance starter tables (not legal advice)
 - https://kinverylong-ai.github.io/school-erp/ : Frappe 15 / ERPNext 15 multi-school CBSE & PSEB row-level isolation architecture
+- https://kinverylong-ai.github.io/malwa-punjab-engineering/ : Regional Malwa Punjab engineering hub covering Bathinda, Sri Muktsar Sahib (Muktsar), Abohar, Malout, Kotkapura, Ferozepur (Firozpur), Faridkot, and Mansa
 
 ## Companion Write-Ups & Products on gurdharam.com
 - https://www.gurdharam.com/products/fizens : Direct Meta WhatsApp Cloud API automation
 - https://www.gurdharam.com/products/kokoro : Custom offline AI and voice/field apps
 - https://www.gurdharam.com/products/orionix : 2D and 3D React / WebGL web engineering
 - https://www.gurdharam.com/products/candreva : Multi-school Frappe 15 ERP systems
+- https://www.gurdharam.com/products/james-nolan : Frappe ERP and enterprise GST billing
+- https://www.gurdharam.com/products/brandon-paul : Offline GST billing and POS software
 - https://www.gurdharam.com/blog/cp-system-b2b-whatsapp-sales-bot
 - https://www.gurdharam.com/blog/whatsapp-cloud-api-hmac-webhook
 - https://www.gurdharam.com/blog/webrtc-audioworklet-silero-vad
@@ -22,3 +25,9 @@ Main website: https://www.gurdharam.com/
 - https://www.gurdharam.com/blog/cbse-pseb-multi-school-frappe-erp
 - https://www.gurdharam.com/blog/web-developer-bathinda-punjab
 - https://www.gurdharam.com/blog/web-developer-sri-muktsar-sahib-punjab
+- https://www.gurdharam.com/blog/web-developer-abohar-punjab
+- https://www.gurdharam.com/blog/web-developer-malout-punjab
+- https://www.gurdharam.com/blog/web-developer-kotkapura-punjab
+- https://www.gurdharam.com/blog/web-developer-firozpur-punjab
+- https://www.gurdharam.com/blog/web-developer-faridkot-punjab
+- https://www.gurdharam.com/blog/web-developer-mansa-punjab
